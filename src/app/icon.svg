@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="p-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#070a0f" />
+    </linearGradient>
+    <linearGradient id="p-accent" x1="18" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6ee7b7" />
+      <stop offset="100%" stop-color="#009669" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#p-bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="#34ebac" stroke-opacity="0.25" stroke-width="2" />
+
+  <!-- Bold Geometric P Monogram -->
+  <path
+    d="M21 50V14H35.5C42.9558 14 48 18.701 48 25.5C48 32.299 42.9558 37 35.5 37H29V50H21ZM29 29.5H35C38.0376 29.5 40 27.933 40 25.5C40 23.067 38.0376 21.5 35 21.5H29V29.5Z"
+    fill="#ffffff"
+  />
+  <!-- Emerald Accent Bar -->
+  <rect x="21" y="44" width="8" height="6" rx="1.5" fill="url(#p-accent)" />
+</svg>
