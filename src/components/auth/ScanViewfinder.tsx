@@ -31,13 +31,13 @@ export function ScanViewfinder({
 }: ScanViewfinderProps) {
   return (
     <div
-      className="relative aspect-[5/7] w-full max-w-[340px] max-h-[58vh] overflow-hidden rounded-2xl bg-console shadow-console"
+      className="relative aspect-square w-full max-w-[320px] max-h-[42vh] overflow-hidden rounded-2xl bg-console shadow-console"
       style={{
         position: "relative",
-        aspectRatio: "5/7",
+        aspectRatio: "1/1",
         width: "100%",
-        maxWidth: "340px",
-        maxHeight: "58vh",
+        maxWidth: "320px",
+        maxHeight: "42vh",
         overflow: "hidden",
         borderRadius: "1rem",
         backgroundColor: "var(--console)",

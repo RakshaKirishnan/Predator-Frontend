@@ -18,6 +18,7 @@ export interface FaceAuthCaptureProps {
   name?: string;
   /** Required for accept-invite */
   token?: string;
+  theme?: "dark" | "light";
   className?: string;
   onSuccess?: (result: Record<string, unknown>) => void;
   onError?: (error: Error) => void;
@@ -29,6 +30,7 @@ export function FaceAuthCapture({
   email,
   name,
   token,
+  theme = "dark",
   className,
   onSuccess,
   onError,
@@ -220,7 +222,7 @@ export function FaceAuthCapture({
   }, [mode, ready, success, cameraError, isFaceAligned, email, name, token, client, onSuccess, onError, videoRef]);
 
   return (
-    <div className={className} style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%", gap: "1.5rem" }}>
+    <div className={className} style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%", gap: "0.85rem" }}>
       
       {/* Toast Error Message Notification Banner */}
       {toastMsg && (
@@ -267,7 +269,24 @@ export function FaceAuthCapture({
       />
 
       {/* Live Status Guideline */}
-      <p style={{ margin: 0, fontSize: "0.85rem", textAlign: "center", color: success ? "#34ebac" : cameraError ? "#ef4444" : "rgba(243, 244, 246, 0.8)", fontWeight: 500, fontFamily: "var(--font-inter), sans-serif" }}>
+      <p
+        style={{
+          margin: 0,
+          fontSize: "0.85rem",
+          textAlign: "center",
+          color: success
+            ? theme === "light"
+              ? "#009669"
+              : "#34ebac"
+            : cameraError
+            ? "#ef4444"
+            : theme === "light"
+            ? "#334155"
+            : "rgba(243, 244, 246, 0.8)",
+          fontWeight: 500,
+          fontFamily: "var(--font-inter), sans-serif",
+        }}
+      >
         {success ? status : cameraError ? cameraError : faceGuidance}
       </p>
 
