@@ -5,6 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import {
   Home,
   Users,
+  Gamepad2,
   Settings,
   HelpCircle,
   LogOut,
@@ -15,7 +16,7 @@ import { clearAuthSession } from "../../lib/apiConfig";
 
 export interface AppShellProps {
   children: React.ReactNode;
-  activeTab: "Dashboard" | "Members" | "Settings" | "Help & Support";
+  activeTab: "Dashboard" | "Members" | "AI Playground" | "Settings" | "Help & Support";
   userProfile?: { name: string; email: string; role: string } | null;
   onRefresh?: () => void;
 }
@@ -62,13 +63,16 @@ export function AppShell({ children, activeTab, userProfile: initialProfile }: A
     }
   };
 
-  const handleNavigate = (tab: "Dashboard" | "Members" | "Settings" | "Help & Support") => {
+  const handleNavigate = (tab: "Dashboard" | "Members" | "AI Playground" | "Settings" | "Help & Support") => {
     switch (tab) {
       case "Dashboard":
         router.push("/dashboard");
         break;
       case "Members":
         router.push("/members");
+        break;
+      case "AI Playground":
+        router.push("/playground");
         break;
       case "Settings":
         router.push("/settings");
@@ -188,6 +192,13 @@ export function AppShell({ children, activeTab, userProfile: initialProfile }: A
               title="Members"
               active={activeTab === "Members"}
               onClick={() => handleNavigate("Members")}
+              open={open}
+            />
+            <NavOption
+              Icon={Gamepad2}
+              title="AI Playground"
+              active={activeTab === "AI Playground"}
+              onClick={() => handleNavigate("AI Playground")}
               open={open}
             />
           </div>
