@@ -8,6 +8,7 @@ export function middleware(request: NextRequest) {
   // Protected routes requiring authentication
   const isProtectedRoute =
     pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/playground") ||
     pathname.startsWith("/settings") ||
     pathname.startsWith("/members") ||
     pathname.startsWith("/help");
